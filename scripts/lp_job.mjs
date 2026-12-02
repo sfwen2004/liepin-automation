@@ -26,7 +26,7 @@ const EXTRACT = `(function(){
     title:title,
     url:location.href,
     salary:pick(/(\\d+[-–]\\d+k(?:·\\d+薪)?)/),
-    // meta line looks like: 上海-闵行区  5年以上  本科  招1人  今日更新
+    // meta line looks like: <城市>-<区>  <N>年以上  <学历>  招1人  今日更新
     meta:(body.match(/([\\u4e00-\\u9fa5]{2,6}-[\\u4e00-\\u9fa5]{2,8}区)\\s+([\\d-–\\u4e00-\\u9fa5年以上]+)\\s+([统招大专本科硕士博士高中]{1,8})/)||[]),
     exp:pick(/(\\d+[-–]\\d+年|\\d+年以上|经验不限|应届)/),
     edu:pick(/(统招本科|统招大专|博士|硕士|本科|大专|高中)/),

@@ -1,7 +1,8 @@
 # Liepin (猎聘) API & payload reference
 
-Observed via CDP network interception on a logged-in session, 2026-12-02. Treat
-these as read-only observation notes — they are undocumented and may change.
+Observed via CDP network interception on a logged-in session. Treat these as
+read-only observation notes — the endpoints are undocumented and may change.
+All example values below are synthetic.
 
 ## Host
 
@@ -32,7 +33,7 @@ these as read-only observation notes — they are undocumented and may change.
   "encryAttachmentId": "<encryAttachmentId>",
   "accessPath": "/recruit-auth/resume/attachment-res/c/NCix....pdf?tk=...",
   "fileId": "/recruit-auth/resume/attachment-res/c/NCix....pdf",
-  "fileSize": 187183
+  "fileSize": 187183                        // 示例值
 }
 ```
 
@@ -79,7 +80,7 @@ Module id may change after a bundle deploy — re-derive it from
       {
         "imId": "<imId>",
         "oppositeImId": "<oppositeImId>",
-        "msgTime": 1796188806000,          // epoch MILLISECONDS
+        "msgTime": 1796188806000,          // epoch MILLISECONDS (ms) — 示例值
         "payload": "<JSON string, see below>"
       }
     ]

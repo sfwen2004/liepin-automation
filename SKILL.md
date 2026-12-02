@@ -12,6 +12,9 @@ metadata:
 
 # 猎聘 (Liepin) 自动化 — 搜索 / 上传简历 / 删除简历 / 投递回执
 
+> 面向使用者的通俗中文介绍见 [README.zh-CN.md](README.zh-CN.md)。
+> 本文是给 AI 看的完整操作手册。
+
 用 AI 驱动 Chrome DevTools Protocol (CDP) 操作猎聘后台。核心能力：
 
 1. **搜索岗位** — 按关键词拉取岗位卡片（职位/城市/薪资/经验/学历/公司/规模）
@@ -25,7 +28,7 @@ metadata:
 
 ## 0. 一句话原理
 
-猎聘有反爬（安全中心 + 腾讯滑块）。**可见 Chrome + 用户手工登录**能过，
+猎聘有反爬（安全中心 + TCaptcha 滑块）。**可见 Chrome + 用户手工登录**能过，
 headless / 裸 fetch 写操作会被拦。所有写操作都走 CDP，且优先复用站点自身
 的 webpack API wrapper（带正确签名头）。
 
@@ -34,7 +37,7 @@ headless / 裸 fetch 写操作会被拦。所有写操作都走 CDP，且优先�
 ## 1. 准备
 
 ```bash
-CHROME="<path-to>"
+CHROME="<path-to>/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"  # macOS: hermes 自带的 chromium-1208 工具目录
 "$CHROME" --remote-debugging-port=9333 --user-data-dir=/tmp/liepin-profile "https://www.liepin.com/"
 ```
 

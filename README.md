@@ -1,5 +1,7 @@
 # liepin-automation
 
+> **中文说明见 [README.zh-CN.md](README.zh-CN.md)** — 中文用户请先读这一份。
+
 Hermes skill for controlling 猎聘 (Liepin) with AI over the Chrome DevTools
 Protocol. Uses a real, visible Chrome window that the user has logged into, so
 the site's anti-bot (猎聘安全中心 / Tencent TCaptcha) does not block writes.
@@ -18,7 +20,7 @@ the site's anti-bot (猎聘安全中心 / Tencent TCaptcha) does not block write
 
 ```bash
 # 1. start a visible Chrome; the user logs in manually in this window
-CHROME="<path-to>"
+CHROME="<path-to>/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"  # macOS: hermes 自带的 chromium-1208 工具目录
 "$CHROME" --remote-debugging-port=9333 --user-data-dir=/tmp/liepin-profile "https://www.liepin.com/"
 
 # 2. search
